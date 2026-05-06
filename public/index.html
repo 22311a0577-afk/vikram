@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Task Manager</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header id="appHeader" class="hidden">
+    <div class="brand">📋 Team Task Manager</div>
+    <nav>
+      <button data-view="dashboard" class="nav-btn">Dashboard</button>
+      <button data-view="projects" class="nav-btn">Projects</button>
+      <button data-view="tasks" class="nav-btn">My Tasks</button>
+      <button data-view="users" class="nav-btn admin-only">Users</button>
+    </nav>
+    <div class="user-info">
+      <span id="userBadge"></span>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <!-- Auth view template -->
+  <template id="tpl-auth">
+    <section class="auth-card">
+      <h1>📋 Team Task Manager</h1>
+      <div class="tabs">
+        <button data-tab="login" class="tab active">Login</button>
+        <button data-tab="signup" class="tab">Sign up</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" required /></label>
+        <button type="submit">Login</button>
+        <p class="hint">Demo: <code>admin@example.com</code> / <code>Admin@123</code></p>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <label>Name <input name="name" required /></label>
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" minlength="6" required /></label>
+        <button type="submit">Create account</button>
+        <p class="hint">First registered user becomes <b>Admin</b>.</p>
+      </form>
+
+      <p id="authError" class="error"></p>
+    </section>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
